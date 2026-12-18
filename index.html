@@ -90,7 +90,7 @@
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 4rem 2rem 6rem;
+      padding: 4rem 2rem 5rem;
       position: relative;
       z-index: 2;
       animation: text-flicker 0.8s ease-out forwards;
@@ -232,15 +232,6 @@
       aspect-ratio: 16 / 9;
       background: #050505;
       border-bottom: 2px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      color: var(--muted);
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      position: relative;
       overflow: hidden;
     }
 
@@ -253,13 +244,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-    }
-
-    .thumb-placeholder {
-      padding: 1rem;
-      text-align: center;
-      border: 1px dashed #333;
-      color: #666;
     }
 
     .game-body {
@@ -303,6 +287,27 @@
     .game-link:hover {
       background: var(--accent);
       color: var(--bg);
+    }
+
+    /* Footer / Contact */
+    .footer {
+      margin-top: 5rem;
+      padding-top: 2rem;
+      border-top: 2px solid var(--border);
+      text-align: center;
+      font-size: clamp(0.85rem, 1.5vw, 1rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .footer .sep {
+      color: var(--accent);
+      margin: 0 0.5rem;
+    }
+
+    .footer .handle {
+      color: var(--fg);
     }
 
     /* Custom Scrollbar */
@@ -393,8 +398,7 @@
           <!-- HERITAGE -->
           <article class="game-card">
             <div class="game-thumb">
-              <!-- Replace with: <img src="images/heritage.webp" alt="Heritage"> -->
-              <span class="thumb-placeholder">[ PLACEHOLDER // heritage.webp ]</span>
+              <img src="bitesthedust.png" alt="Heritage" />
             </div>
             <div class="game-body">
               <h3 class="game-title">HERITAGE</h3>
@@ -410,8 +414,7 @@
           <!-- DEFLECT -->
           <article class="game-card">
             <div class="game-thumb">
-              <!-- Replace with: <img src="images/deflect.webp" alt="Deflect"> -->
-              <span class="thumb-placeholder">[ PLACEHOLDER // deflect.webp ]</span>
+              <img src="deflect.png" alt="Deflect" />
             </div>
             <div class="game-body">
               <h3 class="game-title">DEFLECT</h3>
@@ -427,8 +430,7 @@
           <!-- VERITY POOP OBBY -->
           <article class="game-card">
             <div class="game-thumb">
-              <!-- Replace with: <img src="images/verity-poop-obby.webp" alt="Verity Poop Obby"> -->
-              <span class="thumb-placeholder">[ PLACEHOLDER // verity-poop-obby.webp ]</span>
+              <img src="veritypoop.png" alt="Verity Poop Obby" />
             </div>
             <div class="game-body">
               <h3 class="game-title">VERITY POOP OBBY</h3>
@@ -444,6 +446,11 @@
         </div>
       </section>
 
+      <!-- FOOTER -->
+      <footer class="footer">
+        Contact me <span class="sep">///</span> <span class="handle">paplemuchasopa</span> on Discord
+      </footer>
+
     </div>
   </main>
 
@@ -451,7 +458,6 @@
     const canvas = document.getElementById('rain-canvas');
     const ctx = canvas.getContext('2d');
 
-    // JoJo iconic kanji & katakana SFX (ゴゴゴ, ドドド, 時よ止まれ, 無駄, 覚悟, だが断る, 承太郎, 黄金の精神, 最高にハイ)
     const JOJO_CHARS = Array.from('ゴドオラ無駄時止覚悟断黄金精神承太郎最高貧弱覇気閃');
 
     const fontSize = 18;
@@ -471,10 +477,8 @@
     function init() {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      // Keep effects on the left & right margins (up to 20% each side)
       sideWidth = Math.max(80, Math.min(width * 0.2, 260));
 
-      // Thin vertical water rain lines
       const dropCount = Math.floor(sideWidth * 0.28);
       rainDrops = Array.from({ length: dropCount }, () => ({
         x: randomSideX(),
@@ -484,7 +488,6 @@
         alpha: 0.12 + Math.random() * 0.22
       }));
 
-      // Matrix-style JoJo Kanji columns on both sides
       kanjiCols = [];
       const colStep = fontSize * 1.45;
       for (let x = 8; x < sideWidth - fontSize; x += colStep) {
@@ -513,7 +516,6 @@
     function draw() {
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Water rain drops (manifested as sharp vertical lines)
       ctx.lineWidth = 1;
       for (const drop of rainDrops) {
         ctx.strokeStyle = `rgba(244, 244, 244, ${drop.alpha})`;
@@ -529,13 +531,11 @@
         }
       }
 
-      // 2. Matrix-style falling JoJo Kanji
       ctx.font = `700 ${fontSize}px "Space Mono", sans-serif`;
       ctx.textAlign = 'center';
 
       for (const col of kanjiCols) {
         col.tick++;
-        // Occasionally mutate a random glyph in the trail
         if (col.tick % 12 === 0) {
           const idx = Math.floor(Math.random() * col.length);
           col.chars[idx] = pickChar();
@@ -546,10 +546,8 @@
           if (cy < -fontSize || cy > height + fontSize) continue;
 
           if (i === 0) {
-            // Bright lead character
             ctx.fillStyle = 'rgba(255, 220, 225, 0.9)';
           } else {
-            // Fading red accent trail
             const fade = (1 - i / col.length) * 0.55;
             ctx.fillStyle = `rgba(255, 0, 43, ${fade})`;
           }
