@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAPLE — Roblox Full-Stack Dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --fg: #f4f4f4;
+      --muted: #b0b0b0;
+      --accent: #ff002b;
+      --border: #262626;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--fg);
+      overflow: hidden;
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* CRT Turn-On Wrapper */
+    .crt-screen {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background-color: var(--bg);
+      border: 2px solid var(--accent);
+      transform-origin: center center;
+      animation: crt-on 0.75s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    /* Side Rain & JoJo Kanji Canvas */
+    #rain-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Subtle CRT Scanlines */
+    .crt-screen::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Initial White Flash Fade */
+    .crt-flash {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      pointer-events: none;
+      z-index: 20;
+      animation: flash-out 0.6s ease-out forwards;
+    }
+
+    /* Page Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 4rem 2rem 6rem;
+      position: relative;
+      z-index: 2;
+      animation: text-flicker 0.8s ease-out forwards;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding-bottom: 3rem;
+    }
+
+    .title {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: clamp(5rem, 20vw, 15rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      color: var(--fg);
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .title::after {
+      content: ".";
+      color: var(--accent);
+    }
+
+    .subtitle {
+      margin-top: 1.25rem;
+      font-size: clamp(0.95rem, 2vw, 1.3rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-top: 2px solid var(--accent);
+      display: inline-block;
+      padding-top: 0.75rem;
+    }
+
+    /* Quote Block */
+    .quote-box {
+      margin: 2.5rem auto 0;
+      padding: 0.85rem 1.25rem;
+      max-width: 620px;
+      width: 100%;
+      border-left: 3px solid var(--accent);
+      text-align: left;
+      background: rgba(10, 0, 2, 0.85);
+    }
+
+    .quote-text {
+      font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+      line-height: 1.5;
+      color: var(--fg);
+    }
+
+    .quote-author {
+      display: block;
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Description */
+    .description {
+      margin: 2rem auto 0;
+      max-width: 620px;
+      width: 100%;
+      font-size: clamp(0.85rem, 1.3vw, 0.95rem);
+      line-height: 1.7;
+      color: var(--muted);
+      text-align: left;
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    /* Section Dividers & Headings */
+    .section {
+      margin-top: 4.5rem;
+      padding-top: 3rem;
+      border-top: 2px solid var(--border);
+    }
+
+    .section-label {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--fg);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-label span {
+      color: var(--accent);
+    }
+
+    /* AI Stance Box */
+    .ai-box {
+      border: 2px solid var(--accent);
+      background: rgba(10, 0, 2, 0.9);
+      padding: 2rem;
+    }
+
+    .ai-box p {
+      font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+      line-height: 1.7;
+      color: var(--fg);
+    }
+
+    /* Games Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .game-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .game-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .game-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #050505;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-card:hover .game-thumb {
+      border-bottom-color: var(--accent);
+    }
+
+    .game-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-placeholder {
+      padding: 1rem;
+      text-align: center;
+      border: 1px dashed #333;
+      color: #666;
+    }
+
+    .game-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .game-title {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 1.85rem;
+      letter-spacing: 0.03em;
+      color: var(--fg);
+      margin-bottom: 0.75rem;
+    }
+
+    .game-desc {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--muted);
+      flex-grow: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .game-link {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 0.8rem 1rem;
+      border: 2px solid var(--accent);
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .game-link:hover {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    /* Custom Scrollbar */
+    .crt-screen::-webkit-scrollbar {
+      width: 8px;
+    }
+    .crt-screen::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    .crt-screen::-webkit-scrollbar-thumb {
+      background: var(--accent);
+    }
+
+    /* Animations */
+    @keyframes crt-on {
+      0% {
+        transform: scale(0, 0.004);
+        filter: brightness(5);
+      }
+      40% {
+        transform: scale(1, 0.004);
+        filter: brightness(4);
+      }
+      75% {
+        transform: scale(1, 1);
+        filter: brightness(1.4);
+      }
+      100% {
+        transform: scale(1, 1);
+        filter: brightness(1);
+      }
+    }
+
+    @keyframes flash-out {
+      0% { opacity: 0.9; }
+      35% { opacity: 0.4; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes text-flicker {
+      0%, 50% { opacity: 0; }
+      55% { opacity: 1; }
+      60% { opacity: 0.2; }
+      70% { opacity: 1; }
+      75% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="crt-flash"></div>
+
+  <main class="crt-screen">
+    <canvas id="rain-canvas"></canvas>
+
+    <div class="container">
+
+      <!-- HERO -->
+      <section class="hero">
+        <h1 class="title">PAPLE</h1>
+        <p class="subtitle">Full-stack, no bullshit dev.</p>
+
+        <blockquote class="quote-box">
+          <p class="quote-text">"Stop with the buzzwords. I just make games, good games."</p>
+          <cite class="quote-author">- @papleroblo</cite>
+        </blockquote>
+
+        <p class="description">
+          Fullstack game designer and luau programmer with successful games already shipped, specialized in p2p architectures and frameworks with modular OOP AND ECS knowledge
+        </p>
+      </section>
+
+      <!-- AI POSITION -->
+      <section class="section">
+        <h2 class="section-label"><span>//</span> MY POSITION ON AI?</h2>
+        <div class="ai-box">
+          <p>
+            "It can be used correctly, and used incorrectly, just like any other tool. In the right hands, it's an accelerating force towards quality content. In the wrong hands, it's a mess."
+          </p>
+        </div>
+      </section>
+
+      <!-- GAMES -->
+      <section class="section">
+        <h2 class="section-label"><span>//</span> GAMES</h2>
+        <div class="games-grid">
+
+          <!-- HERITAGE -->
+          <article class="game-card">
+            <div class="game-thumb">
+              <!-- Replace with: <img src="images/heritage.webp" alt="Heritage"> -->
+              <span class="thumb-placeholder">[ PLACEHOLDER // heritage.webp ]</span>
+            </div>
+            <div class="game-body">
+              <h3 class="game-title">HERITAGE</h3>
+              <p class="game-desc">
+                Server authoritative game inspired by Jojo's Bizarre Adventure with fast paced combat and extreme polish.
+              </p>
+              <a class="game-link" href="https://www.roblox.com/games/105671481958569/Heritage" target="_blank" rel="noopener noreferrer">
+                Play on Roblox ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- DEFLECT -->
+          <article class="game-card">
+            <div class="game-thumb">
+              <!-- Replace with: <img src="images/deflect.webp" alt="Deflect"> -->
+              <span class="thumb-placeholder">[ PLACEHOLDER // deflect.webp ]</span>
+            </div>
+            <div class="game-body">
+              <h3 class="game-title">DEFLECT</h3>
+              <p class="game-desc">
+                Previous soccer project that had innovative anime style football gameplay but couldn't reach the right audience
+              </p>
+              <a class="game-link" href="https://www.roblox.com/games/102823919249119/DEFLECT" target="_blank" rel="noopener noreferrer">
+                Play on Roblox ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- VERITY POOP OBBY -->
+          <article class="game-card">
+            <div class="game-thumb">
+              <!-- Replace with: <img src="images/verity-poop-obby.webp" alt="Verity Poop Obby"> -->
+              <span class="thumb-placeholder">[ PLACEHOLDER // verity-poop-obby.webp ]</span>
+            </div>
+            <div class="game-body">
+              <h3 class="game-title">VERITY POOP OBBY</h3>
+              <p class="game-desc">
+                I've made games far beyond human comprehension and this is no exception.
+              </p>
+              <a class="game-link" href="https://www.roblox.com/games/120354901666663/Verity-Poop-Obby" target="_blank" rel="noopener noreferrer">
+                Play on Roblox ↗
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('rain-canvas');
+    const ctx = canvas.getContext('2d');
+
+    // JoJo iconic kanji & katakana SFX (ゴゴゴ, ドドド, 時よ止まれ, 無駄, 覚悟, だが断る, 承太郎, 黄金の精神, 最高にハイ)
+    const JOJO_CHARS = Array.from('ゴドオラ無駄時止覚悟断黄金精神承太郎最高貧弱覇気閃');
+
+    const fontSize = 18;
+    let width = 0;
+    let height = 0;
+    let sideWidth = 0;
+    let rainDrops = [];
+    let kanjiCols = [];
+
+    function randomSideX() {
+      const onLeft = Math.random() < 0.5;
+      return onLeft
+        ? Math.random() * sideWidth
+        : width - sideWidth + Math.random() * sideWidth;
+    }
+
+    function init() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      // Keep effects on the left & right margins (up to 20% each side)
+      sideWidth = Math.max(80, Math.min(width * 0.2, 260));
+
+      // Thin vertical water rain lines
+      const dropCount = Math.floor(sideWidth * 0.28);
+      rainDrops = Array.from({ length: dropCount }, () => ({
+        x: randomSideX(),
+        y: Math.random() * height,
+        len: 18 + Math.random() * 45,
+        speed: 9 + Math.random() * 11,
+        alpha: 0.12 + Math.random() * 0.22
+      }));
+
+      // Matrix-style JoJo Kanji columns on both sides
+      kanjiCols = [];
+      const colStep = fontSize * 1.45;
+      for (let x = 8; x < sideWidth - fontSize; x += colStep) {
+        kanjiCols.push(makeCol(x));
+      }
+      for (let x = width - sideWidth + 8; x < width - fontSize; x += colStep) {
+        kanjiCols.push(makeCol(x));
+      }
+    }
+
+    function makeCol(x) {
+      return {
+        x,
+        y: Math.random() * -height,
+        speed: 1.5 + Math.random() * 2.5,
+        length: 6 + Math.floor(Math.random() * 12),
+        chars: Array.from({ length: 18 }, () => pickChar()),
+        tick: 0
+      };
+    }
+
+    function pickChar() {
+      return JOJO_CHARS[Math.floor(Math.random() * JOJO_CHARS.length)];
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+
+      // 1. Water rain drops (manifested as sharp vertical lines)
+      ctx.lineWidth = 1;
+      for (const drop of rainDrops) {
+        ctx.strokeStyle = `rgba(244, 244, 244, ${drop.alpha})`;
+        ctx.beginPath();
+        ctx.moveTo(drop.x, drop.y);
+        ctx.lineTo(drop.x, drop.y + drop.len);
+        ctx.stroke();
+
+        drop.y += drop.speed;
+        if (drop.y > height) {
+          drop.y = -drop.len - Math.random() * 100;
+          drop.x = randomSideX();
+        }
+      }
+
+      // 2. Matrix-style falling JoJo Kanji
+      ctx.font = `700 ${fontSize}px "Space Mono", sans-serif`;
+      ctx.textAlign = 'center';
+
+      for (const col of kanjiCols) {
+        col.tick++;
+        // Occasionally mutate a random glyph in the trail
+        if (col.tick % 12 === 0) {
+          const idx = Math.floor(Math.random() * col.length);
+          col.chars[idx] = pickChar();
+        }
+
+        for (let i = 0; i < col.length; i++) {
+          const cy = col.y - i * fontSize;
+          if (cy < -fontSize || cy > height + fontSize) continue;
+
+          if (i === 0) {
+            // Bright lead character
+            ctx.fillStyle = 'rgba(255, 220, 225, 0.9)';
+          } else {
+            // Fading red accent trail
+            const fade = (1 - i / col.length) * 0.55;
+            ctx.fillStyle = `rgba(255, 0, 43, ${fade})`;
+          }
+
+          ctx.fillText(col.chars[i % col.chars.length], col.x, cy);
+        }
+
+        col.y += col.speed;
+        if (col.y - col.length * fontSize > height) {
+          col.y = -fontSize * (1 + Math.random() * 8);
+          col.speed = 1.5 + Math.random() * 2.5;
+        }
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', init);
+    init();
+    draw();
+  </script>
+</body>
+</html>
