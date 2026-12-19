@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PAPLE — Roblox Full-Stack Dev</title>
+  <title>AXIOM STUDIOS — Roblox Dev Group</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -109,8 +109,8 @@
 
     .title {
       font-family: 'Anton', Impact, sans-serif;
-      font-size: clamp(5rem, 20vw, 15rem);
-      line-height: 0.9;
+      font-size: clamp(3.5rem, 13vw, 10.5rem);
+      line-height: 0.92;
       letter-spacing: 0.02em;
       color: var(--fg);
       text-transform: uppercase;
@@ -205,6 +205,66 @@
       font-size: clamp(0.95rem, 1.6vw, 1.15rem);
       line-height: 1.7;
       color: var(--fg);
+    }
+
+    /* Team / Members Grid */
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .member-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .member-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .member-avatar {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #050505;
+      border-bottom: 2px solid var(--border);
+      overflow: hidden;
+    }
+
+    .member-card:hover .member-avatar {
+      border-bottom-color: var(--accent);
+    }
+
+    .member-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .member-body {
+      padding: 1.25rem 1.5rem;
+    }
+
+    .member-name {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 1.75rem;
+      letter-spacing: 0.03em;
+      color: var(--fg);
+      text-transform: uppercase;
+    }
+
+    .member-role {
+      margin-top: 0.35rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
     }
 
     /* Games Grid */
@@ -367,22 +427,41 @@
 
       <!-- HERO -->
       <section class="hero">
-        <h1 class="title">PAPLE</h1>
-        <p class="subtitle">Full-stack, no bullshit dev.</p>
+        <h1 class="title">AXIOM STUDIOS</h1>
+        <p class="subtitle">Full-stack, no bullshit studio.</p>
 
         <blockquote class="quote-box">
-          <p class="quote-text">"Stop with the buzzwords. I just make games, good games."</p>
-          <cite class="quote-author">- @papleroblo</cite>
+          <p class="quote-text">"Stop with the buzzwords. We just make games, good games."</p>
+          <cite class="quote-author">- Axiom Studios</cite>
         </blockquote>
 
         <p class="description">
-          Fullstack game designer and luau programmer with successful games already shipped, specialized in p2p architectures and frameworks with modular OOP AND ECS knowledge
+          Roblox development studio building server-authoritative games with fast-paced combat, clean p2p architectures, and modular OOP &amp; ECS frameworks.
         </p>
+      </section>
+
+      <!-- MEMBERS -->
+      <section class="section">
+        <h2 class="section-label"><span>//</span> MEMBERS</h2>
+        <div class="members-grid">
+
+          <!-- PAPLE -->
+          <article class="member-card">
+            <div class="member-avatar">
+              <img src="paple.png" alt="Paple" />
+            </div>
+            <div class="member-body">
+              <h3 class="member-name">PAPLE</h3>
+              <p class="member-role">Lead Developer &amp; CEO</p>
+            </div>
+          </article>
+
+        </div>
       </section>
 
       <!-- AI POSITION -->
       <section class="section">
-        <h2 class="section-label"><span>//</span> MY POSITION ON AI?</h2>
+        <h2 class="section-label"><span>//</span> OUR POSITION ON AI?</h2>
         <div class="ai-box">
           <p>
             "It can be used correctly, and used incorrectly, just like any other tool. In the right hands, it's an accelerating force towards quality content. In the wrong hands, it's a mess."
@@ -435,7 +514,7 @@
             <div class="game-body">
               <h3 class="game-title">VERITY POOP OBBY</h3>
               <p class="game-desc">
-                I've made games far beyond human comprehension and this is no exception.
+                We've made games far beyond human comprehension and this is no exception.
               </p>
               <a class="game-link" href="https://www.roblox.com/games/120354901666663/Verity-Poop-Obby" target="_blank" rel="noopener noreferrer">
                 Play on Roblox ↗
@@ -448,7 +527,7 @@
 
       <!-- FOOTER -->
       <footer class="footer">
-        Contact me <span class="sep">///</span> <span class="handle">paplemuchasopa</span> on Discord
+        Contact us <span class="sep">///</span> <span class="handle">paplemuchasopa</span> on Discord
       </footer>
 
     </div>
