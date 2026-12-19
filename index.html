@@ -207,66 +207,6 @@
       color: var(--fg);
     }
 
-    /* Team / Members Grid */
-    .members-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .member-card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .member-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-4px);
-    }
-
-    .member-avatar {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: #050505;
-      border-bottom: 2px solid var(--border);
-      overflow: hidden;
-    }
-
-    .member-card:hover .member-avatar {
-      border-bottom-color: var(--accent);
-    }
-
-    .member-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .member-body {
-      padding: 1.25rem 1.5rem;
-    }
-
-    .member-name {
-      font-family: 'Anton', Impact, sans-serif;
-      font-size: 1.75rem;
-      letter-spacing: 0.03em;
-      color: var(--fg);
-      text-transform: uppercase;
-    }
-
-    .member-role {
-      margin-top: 0.35rem;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
     /* Games Grid */
     .games-grid {
       display: grid;
@@ -347,6 +287,66 @@
     .game-link:hover {
       background: var(--accent);
       color: var(--bg);
+    }
+
+    /* Team / Members Grid */
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .member-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .member-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .member-avatar {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #050505;
+      border-bottom: 2px solid var(--border);
+      overflow: hidden;
+    }
+
+    .member-card:hover .member-avatar {
+      border-bottom-color: var(--accent);
+    }
+
+    .member-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .member-body {
+      padding: 1.25rem 1.5rem;
+    }
+
+    .member-name {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 1.75rem;
+      letter-spacing: 0.03em;
+      color: var(--fg);
+      text-transform: uppercase;
+    }
+
+    .member-role {
+      margin-top: 0.35rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
     }
 
     /* Footer / Contact */
@@ -440,25 +440,6 @@
         </p>
       </section>
 
-      <!-- MEMBERS -->
-      <section class="section">
-        <h2 class="section-label"><span>//</span> MEMBERS</h2>
-        <div class="members-grid">
-
-          <!-- PAPLE -->
-          <article class="member-card">
-            <div class="member-avatar">
-              <img src="paple.png" alt="Paple" />
-            </div>
-            <div class="member-body">
-              <h3 class="member-name">PAPLE</h3>
-              <p class="member-role">Lead Developer &amp; CEO</p>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
       <!-- AI POSITION -->
       <section class="section">
         <h2 class="section-label"><span>//</span> OUR POSITION ON AI?</h2>
@@ -519,6 +500,25 @@
               <a class="game-link" href="https://www.roblox.com/games/120354901666663/Verity-Poop-Obby" target="_blank" rel="noopener noreferrer">
                 Play on Roblox ↗
               </a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- MEMBERS -->
+      <section class="section">
+        <h2 class="section-label"><span>//</span> MEMBERS</h2>
+        <div class="members-grid">
+
+          <!-- PAPLE -->
+          <article class="member-card">
+            <div class="member-avatar">
+              <img src="paple.png" alt="Paple" />
+            </div>
+            <div class="member-body">
+              <h3 class="member-name">PAPLE</h3>
+              <p class="member-role">Lead Developer &amp; CEO</p>
             </div>
           </article>
 
